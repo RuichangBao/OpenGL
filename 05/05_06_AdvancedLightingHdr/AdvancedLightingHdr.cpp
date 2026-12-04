@@ -51,7 +51,7 @@ int main()
 
 	// 配置浮点帧缓冲区
 	unsigned int hdrFBO;
-	glGenFramebuffers(1, &hdrFBO);
+	glGenFramebuffers(1, &hdrFBO);//顶点缓冲对象
 	// create floating point color buffer
 	unsigned int colorBuffer;
 	glGenTextures(1, &colorBuffer);

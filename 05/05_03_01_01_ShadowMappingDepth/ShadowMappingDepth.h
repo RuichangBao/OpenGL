@@ -15,7 +15,7 @@ float deltaTime = 0.0f;
 float lastFrame = 0.0f;
 
 // meshes
-unsigned int planeVAO;
+unsigned int planeVAO;//顶点数组对象
 glm::vec3 lightPos(-2.0f, 4.0f, -1.0f);
 //渲染3D场景
 void renderScene(const Shader &shader);

@@ -1,5 +1,5 @@
 //https://learnopengl-cn.github.io/05%20Advanced%20Lighting/03%20Shadows/01%20Shadow%20Mapping/
-//深度贴图
+//阴影映射
 #include "ShadowMappingDepth.h"
 #include<iostream>
 #include <stbimage/stb_image.h>
@@ -43,7 +43,7 @@ int main()
 	Shader simpleDepthShader("shader/ShadowMappingDepthVertex.shader", "shader/ShadowMappingDepthFragment.shader");
 	Shader debugDepthQuad("shader/DebugQuadVertex.shader", "shader/DebugQuadFragment.shader");
 	
-	unsigned int planeVBO;
+	unsigned int planeVBO;//顶点缓冲对象
 	glGenVertexArrays(1, &planeVAO);//生成顶点数组对象。VAO 在 OpenGL 中用来存储顶点属性的配置，以便在后续绘制时快速访问这些属性。
 	glGenBuffers(1, &planeVBO);		//生成顶点缓存对象VBO(Vertex Buffer Object)对象
 
@@ -51,10 +51,10 @@ int main()
 	// 2. 把顶点数组复制到缓冲中供OpenGL使用
 	//绑定 VBO 并传输顶点数据
 	glBindBuffer(GL_ARRAY_BUFFER, planeVBO);//GL_ARRAY_BUFFER:顶点缓冲对象的绑定目标
-	glBufferData(GL_ARRAY_BUFFER, sizeof(planeVertices), planeVertices, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(planeVertices), planeVertices, GL_STATIC_DRAW);//给这个缓冲对象分配空间并且填充数据
 	// 位置属性
 	glEnableVertexAttribArray(0);	//启用顶点属性
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);//如何从vbo中读取数据
 	glEnableVertexAttribArray(1);
 	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
 	glEnableVertexAttribArray(2);

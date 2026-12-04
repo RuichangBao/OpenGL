@@ -98,7 +98,7 @@ int main()
 
 	unsigned int VBO, VAO, EBO;//顶点缓冲对象
 	// 0. 复制顶点数组到缓冲中供OpenGL使用
-	glGenVertexArrays(1, &VAO);
+	glGenVertexArrays(1, &VAO);//记录顶点属性读取规则 + VBO关联
 
 	glGenBuffers(1, &VBO);//生成顶点缓存对象VBO(Vertex Buffer Object)对象
 	glGenBuffers(1, &EBO);
@@ -132,6 +132,7 @@ int main()
 		glUseProgram(shaderProgram);
 		//绘制三角形
 		glBindVertexArray(VAO); // seeing as we only have a single VAO there's no need to bind it every time, but we'll do so to keep things a bit more organized
+		//glDrawArrays(GL_TRIANGLES, 0, 3);//绘制顶点数组 初始索引 长度
 		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
 		// -------------------------------------------------------------------------------

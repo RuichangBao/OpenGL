@@ -82,17 +82,22 @@ int main()
 	//---------------着色器程序对象 End-------------------
 #pragma endregion
 
-	unsigned int VBO, VAO;//顶点缓冲对象
+	unsigned int VAO;//顶点数组对象
+	unsigned int VBO;//顶点缓冲对象
+	cout << "&VAO" << &VAO << endl;
 	// 0. 复制顶点数组到缓冲中供OpenGL使用
 	glGenVertexArrays(1, &VAO);
 	glGenBuffers(1, &VBO);//生成顶点缓存对象VBO(Vertex Buffer Object)对象
+	cout << "VAO" << VAO << endl;
+	cout << "&VAO" << &VAO << endl;
+	cout << "VBO" << VBO << endl;
 	// 1. 绑定VAO
 	glBindVertexArray(VAO);
 
 	// 2. 把顶点数组复制到缓冲中供OpenGL使用
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);//指定操作哪个缓冲对象
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);//给这个缓冲对象分配空间并且填充数据
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);//如何从vbo中读取数据
 	glEnableVertexAttribArray(0);
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	glBindVertexArray(0);
