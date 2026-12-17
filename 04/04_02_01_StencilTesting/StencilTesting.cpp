@@ -132,7 +132,7 @@ int main()
 		shader.setMat4("view", view);
 		shader.setMat4("projection", projection);
 		//绘制平面
-		glStencilMask(0x00);//设置模板缓冲不可写
+		glStencilMask(0x00);//设置模板缓冲不可写（设置模板之值为0）
 		glBindVertexArray(planeVAO);
 		glBindTexture(GL_TEXTURE_2D, floorTexture);
 		shader.setMat4("model", glm::mat4(1.0f));
@@ -140,13 +140,13 @@ int main()
 		glBindVertexArray(0);
 		//绘制正方体
 		//1.渲染通过，正常绘制对象，写入模板缓冲区
-		glStencilFunc(GL_ALWAYS, 1, 0xFF);//总是通过模板测试,
+		glStencilFunc(GL_ALWAYS, 1, 0xFF);//总是通过模板测试（并且设置模板值是1）,
 		//参数: 
 		// fail:模板测试失败,
 		// zfail:模板测试通过深度测试失败
 		// zpass:模板测试和深度测试都通过
 		glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);//并把正方体的模板值设置为1
-		glStencilMask(0xFF);//设置模板缓冲可写
+		glStencilMask(0xFF);//设置模板缓冲可写（设置模板之值为1）
 		glBindVertexArray(cubeVAO);
 		glActiveTexture(GL_TEXTURE0);
 		glBindTexture(GL_TEXTURE_2D, cubeTexture);
@@ -164,7 +164,7 @@ int main()
 		//2.渲染通道：现在绘制物体的稍微缩放版本，这次禁用模板书写。
 		//因为模板缓冲区现在被几个1填充。缓冲区中为1的部分没有绘制，因此只绘制对象的大小差异，使其看起来像边界。
 		glStencilFunc(GL_NOTEQUAL, 1, 0xFF);//模板值不等于1的时候通过模板测试(绘制正方体的边缘)
-		glStencilMask(0x00);//关闭模板写入(绘制正方体边缘不需要改变模板缓冲模板值)
+		glStencilMask(0x00);//关闭模板写入(绘制正方体边缘不需要改变模板缓冲模板值)（设置模板之值为0）
 		glDisable(GL_DEPTH_TEST);//关闭深度测试
 		shaderSingleColor.use();
 		float scale = 1.1f;

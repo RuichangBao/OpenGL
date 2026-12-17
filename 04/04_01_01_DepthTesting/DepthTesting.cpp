@@ -48,7 +48,8 @@ int main()
 		return -1;
 	}
 	glEnable(GL_DEPTH_TEST);//开启透明度测试
-	//glDepthFunc(GL_ALWAYS); //总是通过深度测试
+	//glDepthFunc(GL_ALWAYS);//总是通过深度测试
+	//glDepthFunc(GL_LESS);//深度值小于才通过（默认）
 	// 构建并编译shader程序
 	Shader shader("shader/Vertex.shader", "shader/Fragment.shader");
 
@@ -61,11 +62,11 @@ int main()
 	// 2. 把顶点数组复制到缓冲中供OpenGL使用
 	//绑定 VBO 并传输顶点数据
 	glBindBuffer(GL_ARRAY_BUFFER, cubeVBO);//GL_ARRAY_BUFFER:顶点缓冲对象的绑定目标
-	glBufferData(GL_ARRAY_BUFFER, sizeof(cubeVertices), cubeVertices, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(cubeVertices), cubeVertices, GL_STATIC_DRAW);//给这个缓冲对象分配空间并且填充数据
 	
 	// 位置属性
 	glEnableVertexAttribArray(0);//启用顶点属性
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);//如何从vbo中读取数据
 	
 	// 纹理属性
 	glEnableVertexAttribArray(1);	//启用纹理属性
